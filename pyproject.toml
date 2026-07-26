@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Local-first enterprise AI voice assistant"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.5",
+  "pydantic-settings>=2.1",
+  "PyYAML>=6.0",
+  "rapidfuzz>=3.6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+]
+windows = [
+  "pywinauto>=0.6.8",
+  "pywin32>=306",
+]
+finance = [
+  "yfinance>=0.2.40",
+]
+# Voice: SpeechRecognition STT + edge-tts + pygame.mixer TTS
+voice = [
+  "pygame>=2.5",
+  "edge-tts>=6.1",
+  "sounddevice>=0.4.6",
+  "numpy>=1.24",
+  "SpeechRecognition>=3.10",
+  "PyAudio>=0.2.14",
+]
+
+[project.scripts]
+jarvis = "jarvis.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jarvis = [
+  "nlu/patterns/*.yaml",
+  "nlu/replies/*.yaml",
+  "nlu/lexicons/*.yaml",
+  "workflow/*.yaml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "windows: tests that require Windows UI automation",
+]
